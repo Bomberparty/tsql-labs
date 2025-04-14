@@ -1,3 +1,6 @@
+USE AdventureWorks2022;
+GO
+
 SELECT TOP 10 Cust.CustomerID CustID, SalesOrderID
 FROM	 Sales.Customer Cust JOIN Sales.SalesOrderHeader [Order]
 	ON Cust.CustomerID = [Order].CustomerID
@@ -43,10 +46,13 @@ ON Cust.CustomerID = [Order].CustomerID
 ORDER BY Cust.CustomerID
 FOR XML AUTO, ELEMENTS, ROOT('Orders')
 
+SELECT tr.SalesOrderID as td, tr.Comment as td, tr.DueDate as td FROM Sales.SalesOrderHeader as tr
+FOR XML AUTO, ELEMENTS, ROOT('table');
+
 SELECT 1 AS Tag,
-NULL AS Parent,
-Sales.SalesOrderHeader.SalesOrderID AS [Invoice!1!InvoiceNo],
-OrderDate AS [Invoice!1!Date!Element]
+2 AS Parent,
+Sales.SalesOrderHeader.SalesOrderID AS [2!Invoice!1!InvoiceNo],
+OrderDate AS [2!Invoice!1!Date!Element]
 FROM Sales.SalesOrderHeader
 FOR XML EXPLICIT
 
